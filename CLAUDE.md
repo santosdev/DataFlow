@@ -96,6 +96,7 @@ DataFlow/
 ├── views/                  # telas (NÃO usar pasta "pages/", a navegação é manual)
 │   ├── dashboard.py
 │   ├── importar.py
+│   ├── diagnostico.py
 │   ├── tratamento.py
 │   ├── analises.py
 │   ├── relatorios.py
@@ -135,7 +136,7 @@ DataFlow/
 ## 4. Decisões de arquitetura
 
 ### 4.1. Navegação
-`app.py` usa `st.navigation` + `st.Page` apontando para os arquivos em `views/`, com títulos em PT-BR e ícones. Menu lateral com: Dashboard, Importar, Tratamento, Análises, Relatórios, Histórico.
+`app.py` usa `st.navigation` + `st.Page` apontando para os arquivos em `views/`, com títulos em PT-BR e ícones. Menu lateral com: Dashboard, Importar, Diagnóstico, Tratamento, Análises, Relatórios, Histórico.
 
 ### 4.2. Estado da sessão
 O Streamlit reexecuta o script a cada interação, então o fluxo depende de `st.session_state`. Todas as chaves são lidas e escritas por funções em `utils/estado.py`:
@@ -204,7 +205,7 @@ Indicadores genéricos a partir do mapeamento: total, quantidade de registros, m
 - Docstrings curtas em PT-BR.
 - Textos da interface em PT-BR, tom simples (o usuário não é técnico).
 - Funções pequenas; nada de lógica de Pandas dentro de `views/` além de exibir.
-- Usar `st.cache_data` só para leitura de arquivo, nunca para dados que o usuário altera.
+- Usar `st.cache_data` só para leitura de arquivo e para cálculos sobre `df_original` (que nunca muda); nunca para dados que o usuário altera.
 
 ### 5.1. Boas práticas
 

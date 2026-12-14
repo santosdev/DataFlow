@@ -13,6 +13,7 @@ st.set_page_config(page_title=NOME_APP, page_icon=":material/table_chart:", layo
 paginas = [
     st.Page("views/dashboard.py", title="Dashboard", icon=":material/dashboard:", default=True),
     st.Page("views/importar.py", title="Importar", icon=":material/upload_file:"),
+    st.Page("views/diagnostico.py", title="Diagnóstico", icon=":material/troubleshoot:"),
     st.Page("views/tratamento.py", title="Tratamento", icon=":material/cleaning_services:"),
     st.Page("views/analises.py", title="Análises", icon=":material/bar_chart:"),
     st.Page("views/relatorios.py", title="Relatórios", icon=":material/description:"),
