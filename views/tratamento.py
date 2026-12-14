@@ -25,12 +25,14 @@ from services.limpeza import (
 )
 from utils.estado import (
     desfazer_ultima_operacao,
+    obter_aviso_banco,
     obter_df_atual,
     obter_df_original,
     obter_df_tratado,
     obter_log,
     obter_nome_arquivo,
     obter_operacoes,
+    registrar_processamento,
     salvar_tratamento,
     voltar_ao_original,
 )
@@ -49,7 +51,18 @@ def _confirmar(operacao: Operacao) -> None:
     operacoes = [*obter_operacoes(), confirmar_operacao(operacao)]
     df, log = aplicar(obter_df_original(), operacoes)
     salvar_tratamento(df, operacoes, log)
+    registrar_processamento()
     st.toast(f"Aplicado: {operacao.descricao}", icon=":material/check:")
+
+
+def _desfazer() -> None:
+    desfazer_ultima_operacao()
+    registrar_processamento()
+
+
+def _voltar_ao_original() -> None:
+    voltar_ao_original()
+    registrar_processamento()
 
 
 def _escolher_colunas(tipo: str, colunas: list[str]) -> list[str]:
@@ -167,14 +180,14 @@ def _secao_log() -> None:
     col1.button(
         "Desfazer última operação",
         icon=":material/undo:",
-        on_click=desfazer_ultima_operacao,
+        on_click=_desfazer,
     )
     with col2.popover("Voltar ao original", icon=":material/restart_alt:"):
         st.write(
             f"Isso apaga os {len(log)} tratamento(s) aplicados e volta para a planilha "
             "como foi importada."
         )
-        st.button("Sim, apagar todos", type="primary", on_click=voltar_ao_original)
+        st.button("Sim, apagar todos", type="primary", on_click=_voltar_ao_original)
 
 
 def _secao_antes_depois() -> None:
@@ -201,6 +214,10 @@ def _secao_antes_depois() -> None:
 
 
 st.title("Tratamento")
+
+aviso_banco = obter_aviso_banco()
+if aviso_banco:
+    st.warning(aviso_banco, icon=":material/warning:")
 
 df_atual = obter_df_atual()
 if df_atual is None:

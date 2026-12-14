@@ -1,5 +1,7 @@
 """Constantes do DataFlow: limites, formatos aceitos e chaves de estado."""
 
+from pathlib import Path
+
 NOME_APP = "DataFlow"
 
 # Importação
@@ -121,6 +123,24 @@ MAX_ENTRADAS_CACHE_EXPORTACAO = 2
 # Caracteres proibidos em nome de arquivo (Windows) e de controle.
 PADRAO_CARACTERES_INVALIDOS = r'[<>:"/\\|?*\x00-\x1f]'
 
+# Histórico (SQLite)
+# Relativo à pasta do projeto, para funcionar de qualquer diretório.
+CAMINHO_BANCO = Path(__file__).parent / "data" / "dataflow.db"
+# Sobe quando a estrutura da tabela mudar (gravada em PRAGMA user_version).
+VERSAO_ESQUEMA = 1
+STATUS_IMPORTADO = "importado"
+STATUS_TRATADO = "tratado"
+STATUS_EXPORTADO = "exportado"
+NOMES_STATUS = {
+    STATUS_IMPORTADO: "Importado",
+    STATUS_TRATADO: "Tratado",
+    STATUS_EXPORTADO: "Exportado",
+}
+# Texto ISO: ordena certo no banco (ex.: 2026-12-14T17:50:03).
+FORMATO_DATA_HORA_BANCO = "%Y-%m-%dT%H:%M:%S"
+FORMATO_DIA_GRAFICO = "%d/%m"
+QTD_ULTIMOS_DASHBOARD = 5
+
 # Chaves do st.session_state (usadas só em utils/estado.py)
 CHAVE_DF_ORIGINAL = "df_original"
 CHAVE_DF_TRATADO = "df_tratado"
@@ -128,6 +148,12 @@ CHAVE_NOME_ARQUIVO = "nome_arquivo"
 CHAVE_OPERACOES = "operacoes_aplicadas"
 CHAVE_MAPEAMENTO = "mapeamento"
 CHAVE_LOG_TRATAMENTOS = "log_tratamentos"
+CHAVE_DIAGNOSTICO = "diagnostico_original"
+CHAVE_ID_PROCESSAMENTO = "id_processamento"
+CHAVE_EXPORTADO = "exportado"
+# Fora de CHAVES_ESTADO: o aviso precisa sobreviver a uma nova importação.
+CHAVE_AVISO_BANCO = "aviso_banco"
+# Zeradas a cada importação.
 CHAVES_ESTADO = (
     CHAVE_DF_ORIGINAL,
     CHAVE_DF_TRATADO,
@@ -135,4 +161,7 @@ CHAVES_ESTADO = (
     CHAVE_OPERACOES,
     CHAVE_MAPEAMENTO,
     CHAVE_LOG_TRATAMENTOS,
+    CHAVE_DIAGNOSTICO,
+    CHAVE_ID_PROCESSAMENTO,
+    CHAVE_EXPORTADO,
 )

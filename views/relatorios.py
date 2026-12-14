@@ -10,11 +10,13 @@ from services.analise import validar_mapeamento
 from services.exportacao import ErroExportacao, gerar_csv, gerar_excel, nome_arquivo_exportacao
 from services.formatacao import formatar_inteiro_br
 from utils.estado import (
+    obter_aviso_banco,
     obter_df_atual,
     obter_df_tratado,
     obter_log,
     obter_mapeamento,
     obter_nome_arquivo,
+    registrar_processamento,
 )
 
 TIPO_XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
@@ -32,6 +34,11 @@ def _excel_cache(df: pd.DataFrame, mapeamento: dict, log: list[dict], tratado: b
 @st.cache_data(max_entries=MAX_ENTRADAS_CACHE_EXPORTACAO, show_spinner="Preparando o CSV...")
 def _csv_cache(df: pd.DataFrame) -> bytes:
     return gerar_csv(df)
+
+
+def _registrar_exportacao() -> None:
+    """Callback do download: marca o processamento como exportado no histórico."""
+    registrar_processamento(exportou=True)
 
 
 def _mostrar_versao(tratado: bool, qtd_tratamentos: int) -> None:
@@ -72,7 +79,7 @@ def _secao_excel(df: pd.DataFrame, tratado: bool, nome_original: str | None) -> 
         data=conteudo,
         file_name=nome_arquivo_exportacao(nome_original, tratado, "xlsx", date.today()),
         mime=TIPO_XLSX,
-        on_click="ignore",
+        on_click=_registrar_exportacao,
         type="primary",
         icon=":material/download:",
     )
@@ -89,12 +96,16 @@ def _secao_csv(df: pd.DataFrame, tratado: bool, nome_original: str | None) -> No
         data=_csv_cache(df),
         file_name=nome_arquivo_exportacao(nome_original, tratado, "csv", date.today()),
         mime=TIPO_CSV,
-        on_click="ignore",
+        on_click=_registrar_exportacao,
         icon=":material/download:",
     )
 
 
 st.title("Relatórios")
+
+aviso_banco = obter_aviso_banco()
+if aviso_banco:
+    st.warning(aviso_banco, icon=":material/warning:")
 
 df_atual = obter_df_atual()
 if df_atual is None:
