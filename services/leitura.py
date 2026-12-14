@@ -20,6 +20,7 @@ from config import (
     TIPO_TEXTO,
     TIPO_VAZIA,
 )
+from services.conversao import identificar_formato_data
 
 logger = logging.getLogger(__name__)
 
@@ -141,7 +142,7 @@ def inferir_tipo(serie: pd.Series) -> str:
     texto = valores.astype(str).str.strip()
     if pd.to_numeric(texto, errors="coerce").notna().all():
         return TIPO_NUMERO
-    if pd.to_datetime(texto, dayfirst=True, errors="coerce", format="mixed").notna().all():
+    if identificar_formato_data(texto).notna().all():
         return TIPO_DATA
     return TIPO_TEXTO
 
