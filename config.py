@@ -83,6 +83,10 @@ RANKING_POR_CONTAGEM = "contagem"
 MESES_ABREV = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
 # Decimal "," e milhar "." nos gráficos Plotly.
 SEPARADORES_PLOTLY = ",."
+# Mostrado no lugar do gráfico de evolução quando só há um mês (tela e PDF).
+TEXTO_MES_UNICO = (
+    "Todos os registros são de {mes}. A evolução por mês aparece quando houver mais de um mês."
+)
 # Chaves do dicionário de mapeamento de colunas.
 MAP_VALOR = "valor"
 MAP_DATA = "data"
@@ -122,6 +126,25 @@ NOME_PADRAO_EXPORTACAO = "planilha"
 MAX_ENTRADAS_CACHE_EXPORTACAO = 2
 # Caracteres proibidos em nome de arquivo (Windows) e de controle.
 PADRAO_CARACTERES_INVALIDOS = r'[<>:"/\\|?*\x00-\x1f]'
+
+# Relatório em PDF
+# O PDF é um resumo: da planilha só entra uma amostra pequena.
+LINHAS_AMOSTRA_PDF = 20
+MAX_COLUNAS_AMOSTRA_PDF = 6
+# Só as células da amostra são cortadas; os demais textos aparecem inteiros.
+MAX_CARACTERES_CELULA_PDF = 40
+# Rótulos dos gráficos (não quebram linha); a tabela ao lado mostra o nome inteiro.
+MAX_CARACTERES_ROTULO_GRAFICO = 25
+MAX_MESES_PDF = 24
+# Helvetica (fonte padrão do PDF) só tem os caracteres do cp1252; o resto vira "?".
+ENCODING_FONTE_PDF = "cp1252"
+FONTE_PDF = "Helvetica"
+FONTE_PDF_NEGRITO = "Helvetica-Bold"
+MARGEM_PDF_CM = 1.8
+COR_DESTAQUE_PDF = "#1F4E79"
+COR_CABECALHO_TABELA_PDF = "#DCE6F1"
+COR_GRADE_PDF = "#B7C4D1"
+TEXTO_SEM_NOME_ARQUIVO = "(sem nome)"
 
 # Histórico (SQLite)
 # Relativo à pasta do projeto, para funcionar de qualquer diretório.
