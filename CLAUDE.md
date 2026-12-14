@@ -208,7 +208,7 @@ Indicadores genéricos a partir do mapeamento: total, quantidade de registros, m
 - Docstrings curtas em PT-BR.
 - Textos da interface em PT-BR, tom simples (o usuário não é técnico).
 - Funções pequenas; nada de lógica de Pandas dentro de `views/` além de exibir.
-- Usar `st.cache_data` só para leitura de arquivo e para cálculos sobre `df_original` (que nunca muda); nunca para dados que o usuário altera.
+- `st.cache_data` é permitido quando todos os dados que mudam entram como argumento da função cacheada (a chave do cache é o conteúdo). Proibido: cachear uma função que lê `st.session_state` por dentro. Use `max_entries` quando o resultado for grande.
 
 ### 5.1. Boas práticas
 
