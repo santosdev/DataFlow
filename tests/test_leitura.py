@@ -225,6 +225,9 @@ def test_ler_arquivo_extensao_invalida(csv_exemplo):
         (pd.to_datetime(["2026-12-10", "2026-12-11"]), TIPO_DATA),
         (["R$ 3.500,00", "80"], TIPO_TEXTO),
         (["10/12/2026", "31/02/2026"], TIPO_TEXTO),
+        # Só os formatos de FORMATOS_DATA contam como data (sem format="mixed").
+        (["December 10, 2026", "10/12/2026"], TIPO_TEXTO),
+        (["10.12.2026"], TIPO_TEXTO),
         (["Maria", "João"], TIPO_TEXTO),
         ([None, None], TIPO_VAZIA),
     ],

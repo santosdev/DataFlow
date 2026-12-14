@@ -33,16 +33,54 @@ COLUNA_LINHA_PLANILHA = "Linha na planilha"
 DESLOCAMENTO_LINHA_PLANILHA = 2
 MAX_EXEMPLOS = 5
 
+# Conversão
+# Texto só com dígitos que começa com zero, como códigos e CEPs ("00123").
+PADRAO_ZEROS_ESQUERDA = r"-?0\d+"
+
+# Tratamento
+OP_APARAR_ESPACOS = "aparar_espacos"
+OP_PADRONIZAR_CAIXA = "padronizar_caixa"
+OP_CONVERTER_NUMERO = "converter_numero"
+OP_CONVERTER_DATA = "converter_data"
+OP_PREENCHER_VAZIOS = "preencher_vazios"
+OP_REMOVER_LINHAS_VAZIAS = "remover_linhas_vazias"
+OP_REMOVER_DUPLICATAS = "remover_duplicatas"
+# Na ordem recomendada de uso (duplicatas por último).
+NOMES_OPERACOES = {
+    OP_APARAR_ESPACOS: "Aparar espaços extras",
+    OP_PADRONIZAR_CAIXA: "Padronizar maiúsculas e minúsculas",
+    OP_CONVERTER_NUMERO: "Converter para número",
+    OP_CONVERTER_DATA: "Converter para data",
+    OP_PREENCHER_VAZIOS: "Preencher células vazias",
+    OP_REMOVER_LINHAS_VAZIAS: "Remover linhas totalmente vazias",
+    OP_REMOVER_DUPLICATAS: "Remover linhas duplicadas",
+}
+CAIXA_TITULO = "titulo"
+CAIXA_MAIUSCULAS = "maiusculas"
+CAIXA_MINUSCULAS = "minusculas"
+CAIXAS = {
+    CAIXA_TITULO: "Primeira Letra Maiúscula",
+    CAIXA_MAIUSCULAS: "TUDO MAIÚSCULO",
+    CAIXA_MINUSCULAS: "tudo minúsculo",
+}
+# Ficam em minúsculo no modo título, exceto quando são a primeira palavra.
+PARTICULAS_MINUSCULAS = ("da", "de", "do", "das", "dos", "e")
+LINHAS_COMPARACAO = 20
+# Data e hora mostradas na tela (ex.: 14/12/2026 17:50).
+FORMATO_DATA_HORA = "%d/%m/%Y %H:%M"
+
 # Chaves do st.session_state (usadas só em utils/estado.py)
 CHAVE_DF_ORIGINAL = "df_original"
 CHAVE_DF_TRATADO = "df_tratado"
 CHAVE_NOME_ARQUIVO = "nome_arquivo"
 CHAVE_OPERACOES = "operacoes_aplicadas"
 CHAVE_MAPEAMENTO = "mapeamento"
+CHAVE_LOG_TRATAMENTOS = "log_tratamentos"
 CHAVES_ESTADO = (
     CHAVE_DF_ORIGINAL,
     CHAVE_DF_TRATADO,
     CHAVE_NOME_ARQUIVO,
     CHAVE_OPERACOES,
     CHAVE_MAPEAMENTO,
+    CHAVE_LOG_TRATAMENTOS,
 )

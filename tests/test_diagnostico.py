@@ -6,6 +6,7 @@ import pandas as pd
 import pytest
 
 from config import COLUNA_LINHA_PLANILHA, TIPO_DATA, TIPO_NUMERO
+from services.conversao import identificar_formato_data, marcar_numero_br
 from services.diagnostico import (
     ResumoDiagnostico,
     contar_duplicatas,
@@ -14,9 +15,7 @@ from services.diagnostico import (
     detectar_tipos_suspeitos,
     detectar_variacao_caixa,
     diagnosticar,
-    identificar_formato_data,
     listar_duplicatas,
-    marcar_numero_br,
 )
 from services.leitura import ler_csv
 

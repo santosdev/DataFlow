@@ -7,17 +7,13 @@ import pandas as pd
 from config import (
     COLUNA_LINHA_PLANILHA,
     DESLOCAMENTO_LINHA_PLANILHA,
-    FORMATOS_DATA,
     LIMIAR_TIPO,
     MAX_EXEMPLOS,
     PADRAO_ESPACOS_EXTRAS,
-    PADRAO_NUMERO_BR,
     TIPO_DATA,
     TIPO_NUMERO,
 )
-
-# Tipos do pandas.api.types.infer_dtype que podem conter valores str.
-INFERENCIAS_COM_TEXTO = ("string", "mixed", "mixed-integer")
+from services.conversao import identificar_formato_data, marcar_numero_br, somente_texto
 
 
 @dataclass
@@ -30,14 +26,6 @@ class ResumoDiagnostico:
     qtd_colunas_suspeitas: int
     qtd_celulas_espacos: int
     qtd_grupos_caixa: int
-
-
-def _somente_texto(serie: pd.Series) -> pd.Series:
-    """Devolve só os valores str da série (colunas de XLSX podem misturar tipos)."""
-    if pd.api.types.infer_dtype(serie, skipna=True) not in INFERENCIAS_COM_TEXTO:
-        return pd.Series(dtype=str)
-    # O acessor .str devolve NA para o que não é str, inclusive em colunas mistas.
-    return serie[serie.str.len().notna()].astype(str)
 
 
 def _juntar_exemplos(valores: pd.Series) -> str:
@@ -75,27 +63,9 @@ def listar_duplicatas(df: pd.DataFrame, colunas: list[str] | None = None) -> pd.
     return resultado.reset_index(drop=True)
 
 
-def marcar_numero_br(serie: pd.Series) -> pd.Series:
-    """Indica, valor a valor, se o texto tem formato de número brasileiro (não converte)."""
-    texto = _somente_texto(serie).str.strip()
-    marcado = texto.str.fullmatch(PADRAO_NUMERO_BR).astype(bool)
-    return marcado.reindex(serie.index, fill_value=False)
-
-
-def identificar_formato_data(serie: pd.Series) -> pd.Series:
-    """Devolve o rótulo do formato de data de cada valor, ou NA se não for data válida."""
-    texto = _somente_texto(serie).str.strip()
-    formatos = pd.Series(pd.NA, index=serie.index, dtype="object")
-    for formato, rotulo in FORMATOS_DATA.items():
-        valido = pd.to_datetime(texto, format=formato, errors="coerce").notna()
-        valido = valido.reindex(serie.index, fill_value=False)
-        formatos = formatos.mask(valido & formatos.isna(), rotulo)
-    return formatos
-
-
 def _avaliar_coluna(serie: pd.Series) -> dict | None:
     """Avalia se a coluna de texto parece número ou data; devolve a linha do relatório."""
-    texto = _somente_texto(serie)
+    texto = somente_texto(serie)
     if texto.empty:
         return None
     eh_numero = marcar_numero_br(texto)
@@ -138,7 +108,7 @@ def contar_espacos_extras(df: pd.DataFrame) -> pd.DataFrame:
     """Conta, por coluna, os textos com espaço no início, no fim ou repetido no meio."""
     linhas = []
     for coluna in df.columns:
-        texto = _somente_texto(df[coluna])
+        texto = somente_texto(df[coluna])
         com_espaco = texto[texto.str.contains(PADRAO_ESPACOS_EXTRAS, regex=True)]
         if not com_espaco.empty:
             linhas.append(
@@ -153,7 +123,7 @@ def contar_espacos_extras(df: pd.DataFrame) -> pd.DataFrame:
 
 def _grupos_caixa(serie: pd.Series) -> pd.DataFrame:
     """Agrupa os textos iguais quando se ignora maiúsculas e espaços nas pontas."""
-    texto = _somente_texto(serie).str.strip()
+    texto = somente_texto(serie).str.strip()
     texto = texto[texto != ""]
     tabela = pd.DataFrame({"chave": texto.str.casefold(), "valor": texto})
     agrupado = tabela.groupby("chave", sort=False)["valor"]
