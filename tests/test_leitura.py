@@ -173,6 +173,16 @@ def test_ler_xlsx_primeira_aba_por_padrao(xlsx_duas_abas):
     assert pd.api.types.is_float_dtype(df["Salário"])
 
 
+def test_ler_xlsx_so_celula_vazia_vira_vazio():
+    buffer = io.BytesIO()
+    pd.DataFrame(
+        {"Nome": ["Ana", "Bia", "Caio", "Davi"], "Obs": [None, "NA", "null", "N/A"]}
+    ).to_excel(buffer, index=False)
+    df = ler_xlsx(buffer.getvalue())
+    assert pd.isna(df.loc[0, "Obs"])
+    assert df["Obs"].tolist()[1:] == ["NA", "null", "N/A"]
+
+
 def test_ler_xlsx_aba_inexistente_lanca_erro(xlsx_duas_abas):
     with pytest.raises(ErroLeitura):
         ler_xlsx(xlsx_duas_abas, "Não existe")
