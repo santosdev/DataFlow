@@ -108,6 +108,7 @@ DataFlow/
 │   ├── limpeza.py          # operações de tratamento + aplicação com log
 │   ├── conversao.py        # moeda BR, números BR, datas BR
 │   ├── analise.py          # indicadores a partir do mapeamento de colunas
+│   ├── formatacao.py       # números, R$ e meses no formato pt-BR para exibição
 │   └── exportacao.py       # Excel, CSV e (etapa 7) PDF
 │
 ├── database/
@@ -123,12 +124,14 @@ DataFlow/
 │
 └── tests/
     ├── fixtures/
-    │   └── vendas_sujas.csv  # planilha de exemplo com problemas reais
+    │   ├── vendas_sujas.csv  # planilha de exemplo com problemas reais
+    │   └── funcionarios.csv  # segunda planilha, prova que o mapeamento é genérico
     ├── test_leitura.py
     ├── test_conversao.py
     ├── test_diagnostico.py
     ├── test_limpeza.py
-    └── test_analise.py
+    ├── test_analise.py
+    └── test_formatacao.py
 ```
 
 ---

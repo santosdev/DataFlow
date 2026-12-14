@@ -69,6 +69,24 @@ LINHAS_COMPARACAO = 20
 # Data e hora mostradas na tela (ex.: 14/12/2026 17:50).
 FORMATO_DATA_HORA = "%d/%m/%Y %H:%M"
 
+# Análises
+# Categorias mostradas no ranking; as demais são somadas em ROTULO_OUTROS.
+TOP_N_RANKING = 5
+ROTULO_OUTROS = "Outros"
+# Usado quando a planilha já tem uma categoria chamada ROTULO_OUTROS.
+ROTULO_OUTROS_ALTERNATIVO = "Outros (demais)"
+ROTULO_SEM_CATEGORIA = "(Sem categoria)"
+RANKING_POR_SOMA = "soma"
+RANKING_POR_CONTAGEM = "contagem"
+MESES_ABREV = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+# Decimal "," e milhar "." nos gráficos Plotly.
+SEPARADORES_PLOTLY = ",."
+# Chaves do dicionário de mapeamento de colunas.
+MAP_VALOR = "valor"
+MAP_DATA = "data"
+MAP_CATEGORIAS = "categorias"
+MAP_DINHEIRO = "dinheiro"
+
 # Chaves do st.session_state (usadas só em utils/estado.py)
 CHAVE_DF_ORIGINAL = "df_original"
 CHAVE_DF_TRATADO = "df_tratado"

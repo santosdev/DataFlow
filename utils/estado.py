@@ -7,10 +7,12 @@ from config import (
     CHAVE_DF_ORIGINAL,
     CHAVE_DF_TRATADO,
     CHAVE_LOG_TRATAMENTOS,
+    CHAVE_MAPEAMENTO,
     CHAVE_NOME_ARQUIVO,
     CHAVE_OPERACOES,
     CHAVES_ESTADO,
 )
+from services.analise import mapeamento_vazio
 from services.limpeza import Operacao, desfazer_ultima
 
 
@@ -78,3 +80,13 @@ def desfazer_ultima_operacao() -> None:
         salvar_tratamento(df, operacoes, log)
     else:
         voltar_ao_original()
+
+
+def obter_mapeamento() -> dict:
+    """Devolve o mapeamento de colunas salvo, ou um mapeamento vazio."""
+    return dict(st.session_state.get(CHAVE_MAPEAMENTO) or mapeamento_vazio())
+
+
+def salvar_mapeamento(mapeamento: dict) -> None:
+    """Guarda o mapeamento de colunas escolhido na tela Análises."""
+    st.session_state[CHAVE_MAPEAMENTO] = dict(mapeamento)
