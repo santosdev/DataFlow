@@ -87,6 +87,40 @@ MAP_DATA = "data"
 MAP_CATEGORIAS = "categorias"
 MAP_DINHEIRO = "dinheiro"
 
+# Exportação
+ABA_DADOS = "Dados"
+ABA_RESUMO = "Resumo"
+ABA_TRATAMENTOS = "Tratamentos"
+FORMATO_INTEIRO_EXCEL = "#,##0"
+FORMATO_NUMERO_EXCEL = "#,##0.00"
+FORMATO_MOEDA_EXCEL = '"R$" #,##0.00'
+FORMATO_DATA_EXCEL = "dd/mm/yyyy"
+FORMATO_DATA_HORA_EXCEL = "dd/mm/yyyy hh:mm"
+# Linhas de dados que cabem numa aba do Excel (1.048.576 menos o cabeçalho).
+LIMITE_LINHAS_EXCEL = 1_048_575
+LARGURA_MIN_COLUNA = 8
+LARGURA_MAX_COLUNA = 50
+# Planilhas grandes: a largura é medida só nas primeiras linhas.
+LINHAS_AMOSTRA_LARGURA = 1000
+FORMATO_DATA_CSV = "%d/%m/%Y"
+DECIMAL_CSV = ","
+ENCODING_EXPORTACAO = "utf-8-sig"
+# Textos que o Excel interpretaria como fórmula.
+PREFIXOS_FORMULA_EXCEL = ("=", "+", "-", "@")
+# No CSV, estes sempre ganham apóstrofo; "+" e "-" só quando não parecem número.
+PREFIXOS_FORMULA_CSV = ("=", "@", "\t", "\r", "\n")
+PREFIXOS_SINAL_CSV = ("+", "-")
+# Texto com sinal que é só número, dinheiro ou telefone (ex.: "-5", "-R$ 1.200,00").
+PADRAO_SINAL_SEGURO_CSV = r"[+-][\d\s.,()R$-]*"
+PREFIXO_PROTECAO_CSV = "'"
+TEXTO_SEM_TRATAMENTO = "Nenhum tratamento aplicado"
+SUFIXO_TRATADO = "_tratado"
+NOME_PADRAO_EXPORTACAO = "planilha"
+# Arquivos gerados guardados no cache da tela Relatórios (limita a memória).
+MAX_ENTRADAS_CACHE_EXPORTACAO = 2
+# Caracteres proibidos em nome de arquivo (Windows) e de controle.
+PADRAO_CARACTERES_INVALIDOS = r'[<>:"/\\|?*\x00-\x1f]'
+
 # Chaves do st.session_state (usadas só em utils/estado.py)
 CHAVE_DF_ORIGINAL = "df_original"
 CHAVE_DF_TRATADO = "df_tratado"
