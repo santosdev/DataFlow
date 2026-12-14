@@ -1,0 +1,31 @@
+Cliente;Produto;Valor;Data
+Maria Silva;Notebook;R$ 3.500,00;10/12/2026
+João Souza;Mouse;80;11/12/2026
+ Maria ;Teclado;150,5;2026-12-11
+joão;Monitor;R$ 1.200,00;12/12/2026
+Ana Paula;Cadeira;;13/12/2026
+Carlos Lima;Mesa;R$ 899,90;14/12/2026
+João;Mouse;80;31/02/2026
+Fernanda Rocha;Headset;250;15/12/2026
+Pedro Alves;Webcam;R$ 320,00;2026-12-16
+Ana Paula;Notebook;R$ 3.500,00;16/12/2026
+Lucas Martins;Cabo HDMI;35,9;17/12/2026
+Maria Silva;Mouse;80;18/12/2026
+Juliana Costa;Impressora;R$ 1.050,00;19/12/2026
+Carlos Lima;Teclado;150,5;
+Fernanda Rocha;Monitor;R$ 1.200,00;20/12/2026
+Pedro Alves;Cadeira;;2026-12-21
+JOÃO SOUZA;Notebook;R$ 3.500,00;21/12/2026
+Lucas Martins;Mesa;R$ 899,90;22/12/2026
+Juliana Costa;Headset;250;23/12/2026
+ Ana Paula;Webcam;R$ 320,00;24/12/2026
+Maria Silva;Notebook;R$ 3.500,00;10/12/2026
+Carlos Lima;Cabo HDMI;35,9;26/12/2026
+Fernanda Rocha;Impressora;R$ 1.050,00;27/12/2026
+Pedro Alves ;Mouse;80;28/12/2026
+Juliana Costa;Teclado;150,5;29/12/2026
+Lucas Martins;Monitor;-R$ 1.200,00;30/12/2026
+maria silva;Cadeira;R$ 750,00;2026-12-31
+João Souza;Mouse;80;11/12/2026
+Ana Paula;Mesa;R$ 899,90;31/12/2026
+Carlos Lima;Headset;;01/12/2026
