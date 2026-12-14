@@ -5,7 +5,12 @@ import streamlit as st
 
 from config import LIMITE_UPLOAD_MB, LINHAS_PREVIA
 from services.leitura import ErroLeitura, descrever_colunas, ler_arquivo, listar_abas
-from utils.estado import obter_nome_arquivo, salvar_importacao
+from utils.estado import (
+    obter_aviso_banco,
+    obter_nome_arquivo,
+    registrar_processamento,
+    salvar_importacao,
+)
 
 
 @st.cache_data(show_spinner="Lendo o arquivo...")
@@ -72,4 +77,8 @@ _mostrar_previa(df, arquivo.name)
 
 if st.button("Usar esta planilha", type="primary"):
     salvar_importacao(df, arquivo.name)
+    registrar_processamento()
+    aviso = obter_aviso_banco()
+    if aviso:
+        st.warning(aviso, icon=":material/warning:")
     st.success(f"Planilha {arquivo.name} importada. Siga para a próxima etapa pelo menu.")
