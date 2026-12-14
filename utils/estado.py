@@ -111,10 +111,14 @@ def salvar_mapeamento(mapeamento: dict) -> None:
     st.session_state[CHAVE_MAPEAMENTO] = dict(mapeamento)
 
 
-def _obter_diagnostico(df_original: pd.DataFrame) -> ResumoDiagnostico:
-    """Diagnóstico da original, calculado uma vez por importação (a original não muda)."""
+def obter_diagnostico() -> ResumoDiagnostico | None:
+    """Diagnóstico da original, calculado uma vez por importação (a original não muda).
+
+    Devolve None se ainda não houver planilha importada.
+    """
     diagnostico = st.session_state.get(CHAVE_DIAGNOSTICO)
-    if diagnostico is None:
+    df_original = obter_df_original()
+    if diagnostico is None and df_original is not None:
         diagnostico = diagnosticar(df_original)
         st.session_state[CHAVE_DIAGNOSTICO] = diagnostico
     return diagnostico
@@ -141,7 +145,7 @@ def registrar_processamento(exportou: bool = False, caminho: Path = CAMINHO_BANC
         st.session_state[CHAVE_EXPORTADO] = True
     dados = montar_processamento(
         nome_arquivo=obter_nome_arquivo() or "",
-        diagnostico=_obter_diagnostico(df_original),
+        diagnostico=obter_diagnostico(),
         df_original=df_original,
         df_atual=obter_df_atual(),
         log=obter_log(),

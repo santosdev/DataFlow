@@ -13,6 +13,7 @@ from config import (
     RANKING_POR_CONTAGEM,
     RANKING_POR_SOMA,
     SEPARADORES_PLOTLY,
+    TEXTO_MES_UNICO,
     TOP_N_RANKING,
 )
 from services.analise import (
@@ -256,10 +257,7 @@ def _secao_evolucao(df: pd.DataFrame, mapeamento: dict) -> None:
         return
     meses = [formatar_mes_br(mes) for mes in tabela["mes"]]
     if len(meses) == 1:
-        st.info(
-            f"Todos os registros são de {meses[0]}. "
-            "A evolução por mês aparece quando houver mais de um mês."
-        )
+        st.info(TEXTO_MES_UNICO.format(mes=meses[0]))
         return
     st.caption("Meses sem nenhum registro aparecem com zero.")
     if valor is None:
