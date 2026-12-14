@@ -107,7 +107,13 @@ def listar_abas(conteudo: bytes) -> list[str]:
 def ler_xlsx(conteudo: bytes, aba: str | int = 0) -> pd.DataFrame:
     """Lê uma aba de um XLSX como dados, mantendo os tipos do Excel."""
     try:
-        df = pd.read_excel(io.BytesIO(conteudo), sheet_name=aba, engine="openpyxl")
+        df = pd.read_excel(
+            io.BytesIO(conteudo),
+            sheet_name=aba,
+            engine="openpyxl",
+            keep_default_na=False,
+            na_values=[""],
+        )
     except ERROS_XLSX as erro:
         raise ErroLeitura("O arquivo não parece ser um Excel (.xlsx) válido.") from erro
     if df.empty:
